@@ -1,58 +1,58 @@
 
 # Feature: Movie Ticket Booking
 
-## Business Rule 1: Minimum Customer Age
+## Minimum age
 
-### Scenario AT-01: Successful booking by an eligible customer
+### AT-01: An eligible customer books tickets
 
-Given a movie has 20 available seats
-And a customer is 25 years old
+Given 20 seats are available
+And the customer is 25
 When the customer books 2 tickets
-Then the booking is successful
-And 18 seats remain available
+Then the booking succeeds
+And 18 seats are available
 
-### Scenario AT-02: Customer meets minimum age requirement
+### AT-02: A 13-year-old meets the minimum age
 
-Given a movie has 10 available seats
-And a customer is exactly 13 years old
+Given 10 seats are available
+And the customer is 13
 When the customer books 3 tickets
-Then the booking is successful
-And 7 seats remain available
+Then the booking succeeds
+And 7 seats are available
 
-### Scenario AT-03: Underage customer booking rejected
+### AT-03: An underage customer cannot book
 
-Given a movie has 20 available seats
-And a customer is 12 years old
+Given 20 seats are available
+And the customer is 12
 When the customer books 2 tickets
 Then the booking is rejected
-And 20 seats remain available
+And 20 seats are available
 
-## Business Rule 2: Positive Ticket Quantity
+## Ticket quantity
 
-### Scenario AT-04: Zero ticket quantity rejected
+### AT-04: Zero tickets cannot be booked
 
-Given a movie has 20 available seats
-And a customer is 25 years old
-When the customer attempts to book 0 tickets
+Given 20 seats are available
+And the customer is 25
+When the customer tries to book 0 tickets
 Then the booking is rejected
-And 20 seats remain available
+And 20 seats are available
 
-## Business Rule 3: Available Seat Capacity
+## Seat availability
 
-### Scenario AT-05: Insufficient seats for booking
+### AT-05: A booking cannot exceed available seats
 
-Given a movie has 5 available seats
-And a customer is 25 years old
-When the customer attempts to book 6 tickets
+Given 5 seats are available
+And the customer is 25
+When the customer tries to book 6 tickets
 Then the booking is rejected
-And 5 seats remain available
+And 5 seats are available
 
-## Business Rule 4 and 5: Seat Reduction and Sold-Out Movies
+## Sold-out movies
 
-### Scenario AT-06: Sold-out movie booking rejected
+### AT-06: A sold-out movie cannot be booked
 
-Given a movie has 0 available seats
-And a customer is 25 years old
-When the customer attempts to book 1 ticket
+Given the movie is sold out
+And the customer is 25
+When the customer tries to book 1 ticket
 Then the booking is rejected
 And the movie remains sold out

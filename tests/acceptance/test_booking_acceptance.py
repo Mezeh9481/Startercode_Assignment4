@@ -1,21 +1,21 @@
 import pytest
 
-from drivers.booking_driver import BookingDriver
+from movie_booking.booking_driver import BookingDriver
 
 
 @pytest.fixture
 def driver():
-    """Create a fresh booking driver for each acceptance scenario."""
+    """Create a new booking driver for each test."""
     return BookingDriver()
 
 
 def test_successful_booking(driver):
     """
-    Given a movie has 20 available seats
-    And a customer is 25 years old
-    When the customer books 2 tickets
-    Then the booking is successful
-    And 18 seats remain available
+    Given 20 seats are available
+    And the customer is 25
+    When 2 tickets are booked
+    Then the booking succeeds
+    And 18 seats are available
     """
     driver.create_movie("The Batman", 20)
     driver.create_customer("John", 25)
@@ -29,11 +29,11 @@ def test_successful_booking(driver):
 
 def test_successful_booking_at_minimum_age(driver):
     """
-    Given a movie has 10 available seats
-    And a customer is exactly 13 years old
-    When the customer books 3 tickets
-    Then the booking is successful
-    And 7 seats remain available
+    Given 10 seats are available
+    And the customer is 13
+    When 3 tickets are booked
+    Then the booking succeeds
+    And 7 seats are available
     """
     driver.create_movie("Inception", 10)
     driver.create_customer("Alex", 13)
@@ -47,11 +47,11 @@ def test_successful_booking_at_minimum_age(driver):
 
 def test_underage_customer_booking_rejected(driver):
     """
-    Given a movie has 20 available seats
-    And a customer is 12 years old
-    When the customer books 2 tickets
+    Given 20 seats are available
+    And the customer is 12
+    When 2 tickets are booked
     Then the booking is rejected
-    And the available seats remain unchanged
+    And 20 seats are available
     """
     driver.create_movie("The Batman", 20)
     driver.create_customer("Tim", 12)
@@ -65,11 +65,11 @@ def test_underage_customer_booking_rejected(driver):
 
 def test_zero_ticket_quantity_rejected(driver):
     """
-    Given a movie has 20 available seats
-    And a customer is 25 years old
-    When the customer attempts to book 0 tickets
+    Given 20 seats are available
+    And the customer is 25
+    When 0 tickets are requested
     Then the booking is rejected
-    And the available seats remain unchanged
+    And 20 seats are available
     """
     driver.create_movie("Interstellar", 20)
     driver.create_customer("John", 25)
@@ -83,11 +83,11 @@ def test_zero_ticket_quantity_rejected(driver):
 
 def test_insufficient_seats_booking_rejected(driver):
     """
-    Given a movie has 5 available seats
-    And a customer is 25 years old
-    When the customer attempts to book 6 tickets
+    Given 5 seats are available
+    And the customer is 25
+    When 6 tickets are requested
     Then the booking is rejected
-    And 5 seats remain available
+    And 5 seats are available
     """
     driver.create_movie("Dune", 5)
     driver.create_customer("Sarah", 25)
@@ -101,9 +101,9 @@ def test_insufficient_seats_booking_rejected(driver):
 
 def test_sold_out_movie_booking_rejected(driver):
     """
-    Given a movie has 0 available seats
-    And a customer is 25 years old
-    When the customer attempts to book 1 ticket
+    Given the movie is sold out
+    And the customer is 25
+    When 1 ticket is requested
     Then the booking is rejected
     And the movie remains sold out
     """
